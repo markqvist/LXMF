@@ -42,7 +42,7 @@ class LXMRouter:
     SLOW_INTERFACE_BITRATE = 2000
     AIRTIME_AWARE_MTU_TIME = 0.5
     MAX_PATHLESS_TRIES    = 1
-    LINK_MAX_INACTIVITY   = 10*60
+    LINK_MAX_INACTIVITY   = 20*60
     P_LINK_MAX_INACTIVITY = 3*60
 
     MESSAGE_EXPIRY        = 30*24*60*60
@@ -1061,7 +1061,7 @@ class LXMRouter:
             link = self.direct_links[link_hash]
             inactive_time = link.no_data_for()
 
-            if inactive_time > LXMRouter.LINK_MAX_INACTIVITY:
+            if link.status >= RNS.Link.ACTIVE and inactive_time > LXMRouter.LINK_MAX_INACTIVITY:
                 link.teardown()
                 closed_links.append(link_hash)
                 if link.link_id in self.validated_peer_links:
