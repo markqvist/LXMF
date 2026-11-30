@@ -1035,7 +1035,7 @@ autopeer_maxdepth = 6
 # You can configure the target stamp cost
 # required to deliver messages via this node.
 
-# propagation_stamp_cost_target = 16.0
+# propagation_stamp_cost_target = 22.5
 
 # If set higher than 0, the stamp cost flexi-
 # bility option will make this node accept
@@ -1062,7 +1062,7 @@ autopeer_maxdepth = 6
 # value required for a remote node to peer with
 # and deliver messages to this node.
 
-# peering_cost = 18.0
+# peering_cost = 23.2
 
 # You can configure the maximum peering cost
 # of remote nodes that this node will peer with.
@@ -1072,7 +1072,7 @@ autopeer_maxdepth = 6
 # more computation time during initial peering
 # when generating the peering key.
 
-# remote_peering_cost_max = 26.0
+# remote_peering_cost_max = 31.5
 
 # You can tell the LXMF message router to
 # prioritise storage for one or more

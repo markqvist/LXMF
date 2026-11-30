@@ -31,6 +31,6 @@ setuptools.setup(
             'lxmd=LXMF.Utilities.lxmd:main',
         ]
     },
-    install_requires=["rns>=1.6.1"],
+    install_requires=["rns>=1.6.2"],
     python_requires=">=3.7",
 )

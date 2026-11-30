@@ -300,7 +300,7 @@ class LXMessage:
                 return True                                                           #
             ###########################################################################
 
-            workblock = LXStamper.stamp_workblock(self.message_id)
+            workblock = LXStamper.stamp_workblock(self.message_id, expand_rounds=LXStamper.WORKBLOCK_EXPAND_ROUNDS_LEGACY)
             if LXStamper.stamp_valid(self.stamp, target_cost, workblock):
                 RNS.log(f"Stamp on {self} validated", RNS.LOG_DEBUG) # TODO: Remove at some point
                 self.stamp_value = LXStamper.stamp_value(workblock, self.stamp)

@@ -13,11 +13,14 @@ from RNS.Stamps import stamp_value
 from RNS.Stamps import cancel_work
 
 # LXMF-specific stamp parameters
-WORKBLOCK_EXPAND_ROUNDS         = 3000
-WORKBLOCK_EXPAND_ROUNDS_PN      = 1000
-WORKBLOCK_EXPAND_ROUNDS_PEERING = 25
-STAMP_SIZE                      = RNS.Identity.HASHLENGTH//8
-PN_VALIDATION_POOL_MIN_SIZE     = 256
+WORKBLOCK_EXPAND_ROUNDS                = 0
+WORKBLOCK_EXPAND_ROUNDS_PN             = 0
+WORKBLOCK_EXPAND_ROUNDS_PEERING        = 0
+WORKBLOCK_EXPAND_ROUNDS_LEGACY         = 3000
+WORKBLOCK_EXPAND_ROUNDS_PN_LEGACY      = 1000
+WORKBLOCK_EXPAND_ROUNDS_PEERING_LEGACY = 25
+STAMP_SIZE                             = RNS.Identity.HASHLENGTH//8
+PN_VALIDATION_POOL_MIN_SIZE            = 256
 
 # Wrapper that forces the LXMF-specific stamp size
 def generate_stamp(message_id, stamp_cost, expand_rounds=WORKBLOCK_EXPAND_ROUNDS, no_expand=False):
@@ -29,7 +32,7 @@ def validate_peering_key(peering_id, peering_key, target_cost):
     if stamp_valid(peering_key, target_cost, workblock_ne): return True   #
     #######################################################################
 
-    workblock = stamp_workblock(peering_id, expand_rounds=WORKBLOCK_EXPAND_ROUNDS_PEERING)
+    workblock = stamp_workblock(peering_id, expand_rounds=WORKBLOCK_EXPAND_ROUNDS_PEERING_LEGACY)
     if not stamp_valid(peering_key, target_cost, workblock): return False
     else: return True
 
@@ -48,7 +51,7 @@ def validate_pn_stamp(transient_data, target_cost):
             return transient_id, lxm_data, value, stamp                       #
         #######################################################################
         
-        workblock = stamp_workblock(transient_id, expand_rounds=WORKBLOCK_EXPAND_ROUNDS_PN)
+        workblock = stamp_workblock(transient_id, expand_rounds=WORKBLOCK_EXPAND_ROUNDS_PN_LEGACY)
         if not stamp_valid(stamp, target_cost, workblock): return None, None, None, None
         else:
             value = stamp_value(workblock, stamp)
