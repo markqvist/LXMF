@@ -874,6 +874,8 @@ class LXMRouter:
                     "state": peer.state,
                     "alive": peer.alive,
                     "name":  peer.name,
+                    "remote_impl": peer.remote_impl,
+                    "remote_vers": peer.remote_vers,
                     "last_heard": int(peer.last_heard),
                     "next_sync_attempt": peer.next_sync_attempt,
                     "last_sync_attempt": peer.last_sync_attempt,

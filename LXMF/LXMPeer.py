@@ -8,7 +8,7 @@ import LXMF.LXStamper as LXStamper
 
 from collections import deque
 from .LXMF import APP_NAME
-from .LXMF import PN_META_NAME
+from .LXMF import PN_META_NAME, PN_META_IMPL_NAME, PN_META_VERSION
 
 class LXMPeer:
     OFFER_REQUEST_PATH = "/offer"
@@ -644,6 +644,24 @@ class LXMPeer:
             if not PN_META_NAME in self.metadata: return None
             else:
                 try: return self.metadata[PN_META_NAME].decode("utf-8")
+                except: return None
+
+    @property
+    def remote_impl(self):
+        if type(self.metadata) != dict: return None
+        else:
+            if not PN_META_IMPL_NAME in self.metadata: return None
+            else:
+                try: return self.metadata[PN_META_IMPL_NAME]
+                except: return None
+
+    @property
+    def remote_vers(self):
+        if type(self.metadata) != dict: return None
+        else:
+            if not PN_META_VERSION in self.metadata: return None
+            else:
+                try: return self.metadata[PN_META_VERSION]
                 except: return None
     
     def __str__(self):

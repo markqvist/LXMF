@@ -800,12 +800,15 @@ def get_status(remote=None, configdir=None, rnsconfigdir=None, verbosity=0, quie
                 ssl = RNS.prettysize(p["sync_limit"]*1000) if p["sync_limit"] else "unknown"
                 srxb = RNS.prettysize(p["rx_bytes"]); stxb = RNS.prettysize(p["tx_bytes"]); pmo = pm["offered"]; pmout = pm["outgoing"]
                 pmi  = pm["incoming"]; pmuh = pm["unhandled"]; ar = round(p["acceptance_rate"]*100, 2)
+                impl_str = f"{sanitize_name(p['remote_impl'])}" if p["remote_impl"] else "Unknown implementation"
+                vers_str = f" {sanitize_name(p['remote_vers'])}"  if p["remote_vers"] else ", unknown version"
                 if p["name"] == None: nn = ""
                 else: nn = sanitize_name(p["name"])
                 if len(nn) > 45: nn = f"{nn[:45]}..."
                 print(f"{ind}{t}{RNS.prettyhexrep(peer_id)}")
                 if len(nn): print(f"{ind*2}Name       : {nn}")
                 print(f"{ind*2}Status     : {a}, {hs}, last heard {RNS.prettytime(h)} ago")
+                print(f"{ind*2}Running    : {impl_str}{vers_str}")
                 print(f"{ind*2}Costs      : Propagation {psc} (flex {psf}), peering {pc}")
                 print(f"{ind*2}Sync key   : {pk}")
                 print(f"{ind*2}Speeds     : {sstr} STR, {sler} LER")
