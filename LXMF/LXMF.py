@@ -257,6 +257,8 @@ def pn_announce_data_is_valid(data):
             try:                                     float(data[5][2])
             except:                                  raise ValueError("Invalid announce data: Could not decode peering cost")
             if type(data[6]) != dict:                raise ValueError("Invalid announce data: Could not decode metadata")
+            if not PN_META_IMPL_NAME in data[6]:     raise ValueError("Invalid announce data: No implementation name in metadata")
+            if not PN_META_VERSION   in data[6]:     raise ValueError("Invalid announce data: No version in metadata")
 
             # TODO: Transitional mechanism, remove after 1.6.2
             if len(data) > 7:
